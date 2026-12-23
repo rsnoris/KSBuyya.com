@@ -1,0 +1,68 @@
+<%- include('partials/head') %>
+<%- include('partials/nav', { active }) %>
+
+<div class="wrap page">
+  <p class="tag">Get In Touch</p>
+  <h2 class="h2">Contact Us</h2>
+  <p class="lead">For tenders, site inspections, material supply enquiries or general business, reach us by phone, the form below or our registered office. We aim to acknowledge every enquiry within one business day.</p>
+
+  <div class="card-grid-2" style="margin-top:10px">
+    <div class="card">
+      <p style="margin:0 0 8px;font-weight:800;color:#0a0a0a;font-size:16px">Registered Office</p>
+      <p style="margin:0;color:#5a6475;font-size:14px;line-height:1.7">House No. 1/58, Markhal,<br>Taluk &amp; District Bidar,<br>Karnataka – 585402</p>
+    </div>
+    <div class="card">
+      <p style="margin:0 0 8px;font-weight:800;color:#0a0a0a;font-size:16px">Office Hours</p>
+      <p style="margin:0;color:#5a6475;font-size:14px;line-height:1.7">Monday – Saturday<br>9:30 AM – 6:30 PM IST</p>
+    </div>
+    <div class="card form-full">
+      <p style="margin:0 0 8px;font-weight:800;color:#0a0a0a;font-size:16px">Phone</p>
+      <p style="margin:0;color:#9a6a0c;font-size:14px;line-height:1.7"><%= site.phone %></p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <p style="margin:0 0 6px;font-weight:800;color:#0a0a0a;font-size:18px">Send us an enquiry</p>
+    <p style="margin:0 0 20px;color:#5a6475;font-size:14px;line-height:1.6">Fill in the form below and our team will get back to you within one business day.</p>
+    <form id="seipl-contact-form" class="form-grid">
+      <div><label>Name *</label><input required name="name" type="text"></div>
+      <div><label>Phone *</label><input required name="phone" type="tel"></div>
+      <div class="form-full"><label>Company / Organisation</label><input name="company" type="text"></div>
+      <div class="form-full"><label>Message *</label><textarea required name="message" rows="4"></textarea></div>
+      <div class="form-full">
+        <button type="submit">Submit Enquiry</button>
+        <span id="seipl-contact-status" style="margin-left:14px;font-size:13px;color:#2f6b2a"></span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+<script>
+(function(){
+  var form = document.getElementById('seipl-contact-form');
+  var status = document.getElementById('seipl-contact-status');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var fd = new FormData(form);
+    var name = (fd.get('name')||'').toString().trim();
+    var phone = (fd.get('phone')||'').toString().trim();
+    var company = (fd.get('company')||'').toString().trim();
+    var message = (fd.get('message')||'').toString().trim();
+    var lines = [
+      'New website enquiry:',
+      'Name: ' + name,
+      'Phone: ' + phone,
+      company ? ('Company: ' + company) : null,
+      'Message: ' + message
+    ].filter(Boolean);
+    var waText = encodeURIComponent(lines.join('\n'));
+    var waUrl = 'https://wa.me/<%= site.whatsapp %>?text=' + waText;
+    status.textContent = 'Opening WhatsApp — please tap Send there to deliver your enquiry to us.';
+    window.open(waUrl, '_blank', 'noopener');
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

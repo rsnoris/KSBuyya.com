@@ -1,0 +1,47 @@
+<div class="seipl-nav">
+  <a href="/" class="seipl-nav-brand">
+    <img src="/images/logo.png" alt="<%= site.shortName %> logo">
+    <span class="seipl-nav-brand-text"><%= site.shortName %><br><span class="seipl-nav-brand-sub">SUBRAMANAYYA ENGINEERING</span></span>
+  </a>
+  <button type="button" class="seipl-nav-toggle" aria-expanded="false" aria-controls="seipl-nav-links" aria-label="Open menu">
+    <span class="seipl-nav-toggle-bar"></span>
+    <span class="seipl-nav-toggle-bar"></span>
+    <span class="seipl-nav-toggle-bar"></span>
+  </button>
+  <nav class="seipl-nav-links" id="seipl-nav-links">
+    <a href="/" class="seipl-nav-link <%= active==='Home' ? 'seipl-nav-link-active' : '' %>">Home</a>
+    <a href="/about" class="seipl-nav-link <%= active==='About' ? 'seipl-nav-link-active' : '' %>">About Us</a>
+    <a href="/team" class="seipl-nav-link <%= active==='Team' ? 'seipl-nav-link-active' : '' %>">Executive Team</a>
+    <a href="/mission" class="seipl-nav-link <%= active==='Mission' ? 'seipl-nav-link-active' : '' %>">Mission</a>
+    <a href="/services" class="seipl-nav-link <%= active==='Services' ? 'seipl-nav-link-active' : '' %>">Services</a>
+    <a href="/clients" class="seipl-nav-link <%= active==='Clients' ? 'seipl-nav-link-active' : '' %>">Clients</a>
+    <a href="/licenses" class="seipl-nav-link <%= active==='Licenses' ? 'seipl-nav-link-active' : '' %>">Licenses</a>
+    <a href="/contact" class="seipl-nav-link seipl-nav-cta <%= active==='Contact' ? 'seipl-nav-link-active' : '' %>">Contact Us</a>
+  </nav>
+</div>
+<script>
+(function(){
+  var toggle = document.querySelector('.seipl-nav-toggle');
+  var links = document.getElementById('seipl-nav-links');
+  if (!toggle || !links) return;
+  function close(){
+    links.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  }
+  function open(){
+    links.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Close menu');
+  }
+  toggle.addEventListener('click', function(){
+    links.classList.contains('is-open') ? close() : open();
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', close);
+  });
+  window.addEventListener('resize', function(){
+    if (window.innerWidth > 600) close();
+  });
+})();
+</script>
